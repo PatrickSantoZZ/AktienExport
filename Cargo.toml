@@ -1,0 +1,24 @@
+[package]
+name = "aktien_export"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+eframe = { version = "0.38", features = ["persistence"] }
+egui_extras = "0.38"
+egui_plot = "0.39"
+rust_xlsxwriter = { version = "0.107", features = ["chrono"] }
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rfd = "0.18"
+chrono = "0.4"
+chrono-tz = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
